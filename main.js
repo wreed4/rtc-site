@@ -4,16 +4,14 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  // Enable reveal-on-scroll styles only if JS actually runs.
   document.documentElement.classList.add("reveal-ready");
 
-  // Footer year
   const yearEl = $("#year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Mobile navigation
+  // Mobile navigation: close on selection, Escape, outside click, or desktop resize.
   const navToggle = $(".nav-toggle");
   const siteNav = $("#site-nav");
 
@@ -50,13 +48,22 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 840) {
+      if (window.innerWidth > 780) {
         setNavOpen(false);
       }
     });
   }
 
-  // Scroll reveal
+  // Preselect the relevant assessment when an offer CTA is used.
+  const interest = $("#interest");
+  $$('[data-interest]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (interest) {
+        interest.value = link.dataset.interest || "";
+      }
+    });
+  });
+
   const revealEls = $$(".reveal");
   if (revealEls.length) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,18 +80,18 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
       );
 
       revealEls.forEach((el) => observer.observe(el));
     }
   }
 
-  // Contact form (Formspree, progressive enhancement)
+  // Formspree with progressive enhancement. Until configured, fail locally
+  // rather than sending anyone to a placeholder endpoint.
   const form = $("#contact-form");
   const statusEl = $("#form-status");
   const PLACEHOLDER_ID = "YOUR_FORM_ID";
-  const FALLBACK_EMAIL = "hello@reedconsulting.com";
 
   if (form && statusEl) {
     const setStatus = (message, type = "") => {
@@ -99,18 +106,14 @@
       event.preventDefault();
 
       const action = form.getAttribute("action") || "";
-
       if (action.includes(PLACEHOLDER_ID)) {
-        setStatus(
-          `This form isn't connected yet. Add a Formspree form ID to index.html, or email ${FALLBACK_EMAIL} directly.`,
-          "error"
-        );
+        setStatus("This form isn’t connected yet. RTC still needs a Formspree form ID before launch.", "error");
         return;
       }
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const labelEl = submitBtn ? submitBtn.querySelector("span") : null;
-      const originalLabel = labelEl ? labelEl.textContent : "Send message";
+      const originalLabel = labelEl ? labelEl.textContent : "Send to Wil";
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -129,30 +132,16 @@
 
         if (response.ok) {
           form.reset();
-          setStatus(
-            "Thanks — message received. I'll get back to you within two business days.",
-            "success"
-          );
+          setStatus("Thanks — your message went directly to Wil.", "success");
         } else {
           const data = await response.json().catch(() => null);
           const detail = Array.isArray(data && data.errors)
-            ? data.errors
-                .map((error) => error && error.message)
-                .filter(Boolean)
-                .join(" ")
+            ? data.errors.map((error) => error && error.message).filter(Boolean).join(" ")
             : "";
-          setStatus(
-            detail
-              ? `Couldn't send: ${detail}`
-              : `Couldn't send the message. Please try again, or email ${FALLBACK_EMAIL}.`,
-            "error"
-          );
+          setStatus(detail ? `Couldn’t send: ${detail}` : "Couldn’t send the message. Please try again.", "error");
         }
       } catch (error) {
-        setStatus(
-          `Network error — please try again, or email ${FALLBACK_EMAIL}.`,
-          "error"
-        );
+        setStatus("Network error — please try sending the message again.", "error");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;

@@ -116,3 +116,4 @@ Open http://localhost:8080.
 ## Released tags
 
 - `0.0.1` — initial site + dev container image
+- `0.0.2` — strategy-led site redesign and fixed-fee assessment content

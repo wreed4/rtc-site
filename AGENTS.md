@@ -75,9 +75,8 @@ Rules for the site that follow from it:
   Until replaced, `main.js` intercepts submits and shows a setup message; once
   replaced, it submits via `fetch` and shows inline success/error. Plain POST
   still works without JS.
-- **Email address:** `hello@reedconsulting.com` in `index.html` (contact
-  section) and `main.js` (error messages) is a placeholder — swap in the real
-  address when one is chosen.
+- **Email address:** none is published; the contact form is the public contact
+  route. Add a real address only when Wil chooses one.
 - **Copy:** lives in `index.html`; keep it consistent with CONTEXT.md.
 - **Unset:** OG image and canonical URL (need a domain).
 
@@ -87,7 +86,7 @@ Rules for the site that follow from it:
   reason to add one. Fonts come from Google Fonts (Sora, Inter, JetBrains Mono)
   with system fallbacks.
 - Anchors: `#top`, `#services`, `#impact`, `#approach`, `#about`, `#contact`.
-- Dark theme with lime accent (`--accent: #c7f464`); change tokens in `:root`.
+- Light editorial theme with cobalt accent (`--blue: #2647e8`); change tokens in `:root`.
 - Accessibility: semantic landmarks, skip link, keyboard-usable mobile nav,
   labeled form fields, reduced-motion support. Keep it that way.
 - Railway Websites serves the repo root directly and does not use the Dockerfile
