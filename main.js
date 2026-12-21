@@ -113,7 +113,7 @@
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const labelEl = submitBtn ? submitBtn.querySelector("span") : null;
-      const originalLabel = labelEl ? labelEl.textContent : "Send to Wil";
+      const originalLabel = labelEl ? labelEl.textContent : "Send message";
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -132,7 +132,7 @@
 
         if (response.ok) {
           form.reset();
-          setStatus("Thanks — your message went directly to Wil.", "success");
+          setStatus("Thanks — your message came through. I’ll be in touch.", "success");
         } else {
           const data = await response.json().catch(() => null);
           const detail = Array.isArray(data && data.errors)
