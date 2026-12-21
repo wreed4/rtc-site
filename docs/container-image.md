@@ -2,7 +2,9 @@
 
 Production is a **Railway Website** (`railway up --website` / GitHub Website) and
 does not use Docker. This image is for dev and self-hosted use: Caddy serves the
-same static files from `/srv` on `$PORT` (default `8080`).
+repository's static files from `/srv` on `$PORT` (default `8080`), plus a generated
+dev-only landing page with a version and UTC build-date banner. The generated page
+is not committed; Railway continues to serve the unchanged repository `index.html`.
 
 ## Convention
 
@@ -35,7 +37,10 @@ same static files from `/srv` on `$PORT` (default `8080`).
 
 ```sh
 N=2 # next server number, e.g. 0.0.2
-docker build --platform linux/amd64 -t "registry.lan:80/rtc-site:0.0.${N}" .
+docker build --platform linux/amd64 \
+  --build-arg RTC_VERSION="0.0.${N}" \
+  --build-arg RTC_BUILD_DATE="$(date -u +%F)" \
+  -t "registry.lan:80/rtc-site:0.0.${N}" .
 docker push "registry.lan:80/rtc-site:0.0.${N}"
 ```
 
@@ -57,12 +62,16 @@ N=2
 
 # 1. Stage the single layer that mirrors the Dockerfile COPY instructions.
 rm -rf /tmp/rtc-layer /tmp/rtc-layer.tar /tmp/rtc-image.tar
-mkdir -p /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv
+mkdir -p /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv /tmp/rtc-layer/usr/local/bin
 cp Caddyfile /tmp/rtc-layer/etc/caddy/Caddyfile
 cp index.html styles.css main.js favicon.svg robots.txt /tmp/rtc-layer/srv/
-chmod 755 /tmp/rtc-layer /tmp/rtc-layer/etc /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv
-chmod 644 /tmp/rtc-layer/etc/caddy/Caddyfile /tmp/rtc-layer/srv/*
-tar --numeric-owner --owner=0 --group=0 -cf /tmp/rtc-layer.tar -C /tmp/rtc-layer etc srv
+cp dev/dev-banner.css /tmp/rtc-layer/srv/dev-banner.css
+cp dev/build-dev-index.sh /tmp/rtc-layer/usr/local/bin/rtc-build-dev-index
+RTC_VERSION="0.0.${N}" RTC_BUILD_DATE="$(date -u +%F)" \
+  sh dev/build-dev-index.sh index.html > /tmp/rtc-layer/srv/dev-index.html
+chmod 755 /tmp/rtc-layer /tmp/rtc-layer/etc /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv /tmp/rtc-layer/usr /tmp/rtc-layer/usr/local /tmp/rtc-layer/usr/local/bin
+chmod 644 /tmp/rtc-layer/etc/caddy/Caddyfile /tmp/rtc-layer/srv/* /tmp/rtc-layer/usr/local/bin/rtc-build-dev-index
+tar --numeric-owner --owner=0 --group=0 -cf /tmp/rtc-layer.tar -C /tmp/rtc-layer etc srv usr
 
 # 2. Append the layer to the caddy:2-alpine base for linux/amd64.
 "$CRANE" append \
@@ -97,7 +106,7 @@ curl -s http://registry.lan:80/v2/rtc-site/tags/list
 # Config: platform amd64, exposed 8080/tcp, base Caddy entrypoint
 "$CRANE" config --insecure "registry.lan:80/rtc-site:0.0.${N}" | python3 -m json.tool | head -40
 
-# Filesystem contains the site and Caddyfile
+# Filesystem contains production and generated dev HTML, styles, script, and Caddyfile
 "$CRANE" export --insecure --platform linux/amd64 \
   "registry.lan:80/rtc-site:0.0.${N}" /tmp/rtc-export.tar
 tar -tf /tmp/rtc-export.tar | grep -E '^(srv|etc/caddy)'
@@ -119,3 +128,4 @@ Open http://localhost:8080.
 - `0.0.2` — strategy-led site redesign and fixed-fee assessment content
 - `0.0.3` — first-person voice, broader background copy, and consolidated sections
 - `0.0.4` — Tim and Linda's review: clearer offers, scoped inputs, and tighter evidence
+- `0.0.5` — dev-container-only version and UTC build-date banner

@@ -1,0 +1,44 @@
+.dev-banner {
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 1px solid #526158;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.dev-banner-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  width: min(calc(100% - 3rem), var(--max));
+  min-height: 36px;
+  margin-inline: auto;
+  padding-block: 0.35rem;
+}
+
+.dev-banner strong {
+  padding: 0.12rem 0.4rem;
+  background: #f0c94a;
+  color: var(--ink);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.dev-banner-note {
+  margin-left: auto;
+  color: #b9c4bd;
+}
+
+@media (max-width: 640px) {
+  .dev-banner-inner {
+    width: min(calc(100% - 2rem), var(--max));
+    gap: 0.45rem 0.7rem;
+  }
+
+  .dev-banner-note {
+    display: none;
+  }
+}
