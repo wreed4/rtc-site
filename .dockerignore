@@ -1,0 +1,7 @@
+.git
+.gitignore
+.dockerignore
+AGENTS.md
+docs
+_headers
+*.md
