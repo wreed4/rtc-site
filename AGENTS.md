@@ -1,9 +1,21 @@
 # Reed Technical Consulting — site
 
-Static marketing site for Reed's AI + Kubernetes consulting business. Plain
-HTML/CSS/JS, no build step. Production is a **Railway Website** (static site on
-Railway's CDN, zero containers); a small Docker image is maintained for
-dev/self-hosted use.
+Static marketing site for RTC. Plain HTML/CSS/JS, no build step. Deploys as a
+**Railway Website** (static site on Railway's CDN, zero containers); a small
+Docker image is maintained for dev/self-hosted use.
+
+## Company context
+
+Read `/opt/data/rtc/CONTEXT.md` first — it's the source of truth for what RTC
+does, what Wil will and won't take on, and what can be said publicly. Don't
+restate it here; if this file and CONTEXT.md disagree, CONTEXT.md wins.
+
+Rules for the site that follow from it:
+
+- Public copy must match CONTEXT.md — claims, service scope, and anyone who
+  can be named. If it isn't there, don't put it on the site.
+- The contact form delivers straight to Wil. No other backend, no lead
+  magnets, no tracking or outbound tooling.
 
 ## Branches
 
@@ -54,7 +66,7 @@ dev/self-hosted use.
 - Check existing tags before choosing `N`:
   `curl -s http://registry.lan:80/v2/rtc-site/tags/list`.
 
-## Before going live (placeholders)
+## Placeholders
 
 - **Contact form:** replace `YOUR_FORM_ID` in the form `action` in `index.html`
   with a real Formspree form ID (https://formspree.io → new form → copy the
@@ -63,12 +75,11 @@ dev/self-hosted use.
   Until replaced, `main.js` intercepts submits and shows a setup message; once
   replaced, it submits via `fetch` and shows inline success/error. Plain POST
   still works without JS.
-- **Email address:** replace `hello@reedconsulting.com` in `index.html`
-  (contact section) and `main.js` (error messages) with the real address.
-- **Content:** copy and claims live in `index.html`; keep them grounded in real
-  experience (millions of pods/day, thousands of nodes, company-wide SDLC
-  rearchitecture, agentic pipeline automation at scale).
-- **Optional later:** OG image and canonical URL once the domain is known.
+- **Email address:** `hello@reedconsulting.com` in `index.html` (contact
+  section) and `main.js` (error messages) is a placeholder — swap in the real
+  address when one is chosen.
+- **Copy:** lives in `index.html`; keep it consistent with CONTEXT.md.
+- **Unset:** OG image and canonical URL (need a domain).
 
 ## Conventions
 
