@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reed Technical Consulting — Kubernetes &amp; AI Delivery Reviews</title>
-  <meta name="description" content="Fixed-fee Kubernetes performance and scaling reviews and AI delivery assessments from Wil Reed. Clear findings, prioritized recommendations, and a walkthrough.">
+  <title>Kubernetes Performance &amp; Scaling Review — Reed Technical Consulting</title>
+  <meta name="description" content="A fixed-fee Kubernetes Performance &amp; Scaling Review: measure one service to failure, find a leading scaling signal, and leave with the configuration and costed changes.">
   <meta name="theme-color" content="#f4f3ee">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Reed Technical Consulting — Kubernetes &amp; AI Delivery Reviews">
-  <meta property="og:description" content="Fixed-fee Kubernetes performance reviews and AI delivery assessments. Clear findings, prioritized recommendations, and a walkthrough with Wil Reed.">
+  <meta property="og:title" content="Kubernetes Performance &amp; Scaling Review — Reed Technical Consulting">
+  <meta property="og:description" content="Measure one service to failure, find the leading indicator in its telemetry, and leave with a scaling configuration and ranked, costed changes.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,10 +35,10 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a class="nav-link" href="#services">Assessments</a>
-        <a class="nav-link" href="#approach">Approach</a>
+        <a class="nav-link" href="#services">The review</a>
+        <a class="nav-link" href="#approach">Method</a>
         <a class="nav-link" href="#about">Experience</a>
-        <a class="btn btn-small" href="#contact">Request a 20-minute intro <span aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -50,56 +50,41 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
+      <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span>Kubernetes performance &amp; scaling</span><span>AI delivery</span></p>
-          <h1 class="reveal" style="--reveal-delay: 60ms">Know what to fix.<br>Know what to do <em>next.</em></h1>
+          <p class="eyebrow reveal">Kubernetes performance &amp; scaling review</p>
+          <h1 class="reveal" style="--reveal-delay: 60ms">Utilization is not <em>saturation.</em></h1>
           <p class="hero-lead reveal" style="--reveal-delay: 120ms">
-            Focused Kubernetes performance reviews and AI delivery assessments for engineering
-            leaders who need sound technical judgment—not another open-ended engagement.
+            A tested method applied to one service: take it to its breaking point on a single
+            replica, find the metric in your telemetry that sees failure coming, and set requests,
+            limits and scaling on measured numbers. You get the throughput curve, the configuration,
+            and a team that can re-run it.
           </p>
           <div class="hero-actions reveal" style="--reveal-delay: 180ms">
             <a class="btn" href="#contact">Request a 20-minute intro <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#services">Explore the assessments <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#approach">See how the review runs <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="hero-facts reveal" style="--reveal-delay: 240ms">
             <li>Fixed-fee, from $7,500</li>
-            <li>Written findings + walkthrough</li>
-            <li>One client at a time</li>
+            <li>One service per review</li>
+            <li>Written report, walkthrough, and the method written down</li>
           </ul>
         </div>
 
-        <aside class="record reveal" style="--reveal-delay: 140ms" aria-label="My operating experience">
-          <div class="record-head">
-            <span>Operating experience</span>
-            <span>Field notes</span>
+        <dl class="proof-band reveal" style="--reveal-delay: 280ms" aria-label="My operating experience">
+          <div>
+            <dt>Millions</dt>
+            <dd>of pods per day</dd>
           </div>
-          <div class="record-body">
-            <p class="record-intro">Scale from production systems I’ve built and operated.</p>
-            <dl class="record-stats">
-              <div>
-                <dt>Millions</dt>
-                <dd>of pods per day</dd>
-              </div>
-              <div>
-                <dt>Thousands</dt>
-                <dd>of Kubernetes nodes</dd>
-              </div>
-              <div>
-                <dt>7</dt>
-                <dd>AWS regions</dd>
-              </div>
-              <div>
-                <dt>Hundreds</dt>
-                <dd>of repositories in AI delivery automation</dd>
-              </div>
-            </dl>
-            <div class="record-foot">
-              <span class="record-cross" aria-hidden="true">+</span>
-              <p>Architecture experience across infrastructure, product, and AI-enabled delivery.</p>
-            </div>
+          <div>
+            <dt>Thousands</dt>
+            <dd>of Kubernetes nodes</dd>
           </div>
-        </aside>
+          <div>
+            <dt>7</dt>
+            <dd>AWS regions</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -107,81 +92,68 @@
       <div class="wrap">
         <div class="section-heading reveal">
           <div>
-            <p class="section-index">01 / Assessments</p>
-            <h2>A defined question.<br>A useful answer.</h2>
+            <p class="section-index">01 / The review</p>
+            <h2>A curve. A signal.<br>A configuration.</h2>
           </div>
           <p class="section-lead">
-            Start with a fixed scope and a concrete output. I lead each assessment myself and
-            keep the work contained to the decision in front of your team.
+            One fixed-scope review, led by me from the first call through the final walkthrough.
+            We measure one representative service, then use what it teaches us to make scaling
+            and cost decisions across the cluster.
           </p>
         </div>
 
-        <div class="offer-grid">
-          <article class="offer reveal" id="kubernetes-review">
-            <div class="offer-topline">
-              <span class="offer-number">Assessment 01</span>
-              <span class="offer-time">20–25 hrs / 2–3 weeks</span>
+        <article class="offer reveal" id="kubernetes-review">
+          <div class="offer-topline">
+            <span class="offer-number">Fixed-fee review</span>
+            <span class="offer-time">20–25 hrs / 2–3 weeks</span>
+          </div>
+          <div class="offer-overview">
+            <div>
+              <h3>Kubernetes Performance &amp; Scaling Review</h3>
+              <p class="offer-summary">
+                CPU limits are enforced as time, not cores. Services can throttle while the
+                dashboard says they’re idle. I measure where a service breaks, find the signal
+                that sees it coming, and turn that into a scaling configuration and costed changes.
+              </p>
             </div>
-            <h3>Kubernetes Performance &amp; Scaling Review</h3>
-            <p class="offer-summary">
-              CPU limits are enforced as time, not cores. Services can throttle while the
-              dashboard says they’re idle. I find where the cluster strains under load, which
-              signals are misleading, and what to change first.
-            </p>
-            <div class="offer-price">
-              <strong>$7,500</strong>
-              <span>cloud spend up to $50K/mo</span>
+            <div class="offer-pricing">
+              <div class="offer-price">
+                <strong>$7,500</strong>
+                <span>cloud spend up to $50K/mo</span>
+              </div>
+              <p class="price-alt"><strong>$12,500</strong> for cloud spend above $50K, up to <span class="no-break">$250K/mo</span></p>
+              <p class="offer-fit">For teams running Kubernetes in production, with a platform, SRE, or infrastructure owner.</p>
+              <p class="offer-scope"><strong>One service per review.</strong> More services are fine sequentially, once the first lands.</p>
+              <p class="offer-scope"><strong>What this is not:</strong> in-depth application tuning. Findings may be app-side and I will say what is needed and why, but reconfiguring your application itself is yours (or a follow-on at $300/hr).</p>
+              <p class="no-savings-promise">I won't promise savings. If the service was under-provisioned or badly configured, the honest answer may be more headroom, not less. You'll see the reasoning either way.</p>
             </div>
-            <p class="price-alt"><strong>$12,500</strong> for cloud spend above $50K, up to <span class="no-break">$250K/mo</span></p>
-            <p class="offer-fit">For teams running Kubernetes in production, with a platform, SRE, or infrastructure owner.</p>
-            <ul class="offer-list">
-              <li>Why services throttle while CPU looks underused</li>
-              <li>Which autoscaling signals are driving pod churn</li>
-              <li>Cost, capacity, and performance examined together</li>
-            </ul>
-            <div class="offer-inputs">
-              <span>What I need from you</span>
-              <p>A read-only billing export, cluster inventory and existing metrics, and one to two calls with your platform lead.</p>
-            </div>
-            <div class="offer-output">
-              <span>You leave with</span>
-              <p>A report with each finding priced and ranked by savings, effort, and risk; a one-page executive summary; and a 60-minute walkthrough.</p>
-            </div>
-            <a class="offer-link" href="#contact" aria-label="Discuss the Kubernetes Performance and Scaling Review" data-interest="Kubernetes Performance & Scaling Review">Discuss this assessment <span aria-hidden="true">↗</span></a>
-          </article>
+          </div>
 
-          <article class="offer reveal" id="ai-review" style="--reveal-delay: 90ms">
-            <div class="offer-topline">
-              <span class="offer-number">Assessment 02</span>
-              <span class="offer-time">≈20 hrs / 2–3 weeks</span>
-            </div>
-            <h3>AI Delivery Assessment</h3>
-            <p class="offer-summary">
-              Find where agents belong in how you build and ship software, where they add noise,
-              and which pilot is worth doing first.
-            </p>
-            <div class="offer-price">
-              <strong>$7,500</strong>
-              <span>fixed fee</span>
-            </div>
-            <p class="price-alt">For engineering organizations of roughly 50–500 engineers</p>
-            <p class="offer-fit">For leaders being asked “what’s our AI plan?” without a coherent process for answering it.</p>
-            <ul class="offer-list">
-              <li>A map of how work actually flows from idea to production</li>
-              <li>Where agents fit, and where they add noise</li>
-              <li>AI security, governance, and practical constraints</li>
-            </ul>
+          <div class="offer-details">
             <div class="offer-inputs">
               <span>What I need from you</span>
-              <p>Interviews with three to five people across product and engineering, plus access to process docs and your tooling inventory.</p>
+              <ul class="offer-list">
+                <li>One representative service we can load test — staging or production, your call</li>
+                <li>Its telemetry: Prometheus or equivalent, plus cgroup throttle stats, PSI, and thread counts</li>
+                <li>Current HPA or other scaler configuration</li>
+                <li>A read-only billing export</li>
+                <li>One or two calls with the platform lead</li>
+              </ul>
             </div>
-            <div class="offer-output">
+            <div class="offer-output" id="impact">
               <span>You leave with</span>
-              <p>A prioritized roadmap, one pilot scoped with success criteria, a written report, and a walkthrough call.</p>
+              <ul class="offer-list">
+                <li>The measured throughput curve for one service — baseline to failure and back</li>
+                <li>The leading indicator, and where it lives in your telemetry</li>
+                <li>Requests, limits, and the scaling configuration that follows, with the reasoning</li>
+                <li>A ranked change list with a dollar estimate per finding</li>
+                <li>Cluster and node-shaping recommendations for cost</li>
+              </ul>
+              <p class="output-note">The written report includes a one-page executive summary. In the 60-minute walkthrough, your team gets the method written down so they can re-run the tests and apply the scaling configuration themselves.</p>
             </div>
-            <a class="offer-link" href="#contact" aria-label="Discuss the AI Delivery Assessment" data-interest="AI Delivery Assessment">Discuss this assessment <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
+          </div>
+          <a class="offer-link" href="#contact" aria-label="Discuss the Kubernetes Performance and Scaling Review" data-interest="Kubernetes Performance & Scaling Review">Discuss this review <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
@@ -189,48 +161,56 @@
       <div class="wrap">
         <div class="section-heading reveal">
           <div>
-            <p class="section-index">02 / Approach</p>
-            <h2>Short engagement.<br>Direct answers.</h2>
+            <p class="section-index">02 / Method</p>
+            <h2>How the review runs.</h2>
           </div>
           <p class="section-lead">
-            You work directly with me from the first call through the final walkthrough,
-            with a clear finish line from the start. Start with an assessment; there’s no
-            obligation to continue.
+            This is a measurement loop, not a tuning exercise. Single-replica results come first;
+            multi-replica tests start only after the signal and scaling configuration exist.
           </p>
         </div>
 
         <ol class="process">
           <li class="reveal">
             <span class="process-number">01</span>
-            <div>
-              <h3>Frame the question</h3>
-              <p>A short intro call establishes what changed, what decision is ahead, and whether a review is the right fit.</p>
+            <div class="process-step">
+              <h3>One replica, pushed to failure.</h3>
+              <p>I bring a representative service to a single replica and ramp load from an easy baseline until performance degrades — failures, queueing, or latency drop-off. Then I back off until it’s healthy again. The result is that service’s real throughput curve, measured rather than read off a dashboard.</p>
             </div>
           </li>
-          <li class="reveal" style="--reveal-delay: 80ms">
+          <li class="reveal">
             <span class="process-number">02</span>
-            <div>
-              <h3>Study the real system</h3>
-              <p>I examine the architecture, telemetry, costs, delivery flow, and team constraints behind the symptoms.</p>
+            <div class="process-step">
+              <h3>Find the leading indicator.</h3>
+              <p>I read the telemetry from that curve and pick the metric that moves before the failure, not after it. Queue depth is a lagging signal. CPU percent is poorly correlated at best and misleading at worst.</p>
             </div>
           </li>
-          <li class="reveal" style="--reveal-delay: 160ms">
+          <li class="reveal">
             <span class="process-number">03</span>
-            <div>
-              <h3>Make the next decision</h3>
-              <p>We discuss the trade-offs and priorities, whether the next step is internal work, a focused pilot, or no further engagement.</p>
+            <div class="process-step">
+              <h3>Configure scaling on that signal.</h3>
+              <p>HPA or equivalent, with headroom set for responsiveness and burst capacity.</p>
+              <p class="process-note"><strong>Requests come from the single-replica test. Limits come from different concerns</strong> — noisy neighbours and application behaviour. Most teams set both from the same guess.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="process-number">04</span>
+            <div class="process-step">
+              <h3>Test at scale.</h3>
+              <p>Multiple replicas, multiple load profiles, and different timeframes — with the scaling configuration already in place.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="process-number">05</span>
+            <div class="process-step">
+              <h3>Cluster and node shaping.</h3>
+              <p>Node pools, autoscaler behaviour, bin-packing, and headroom — with the cost written down.</p>
             </div>
           </li>
         </ol>
 
         <div class="follow-on reveal">
           <p><strong>Assessments are the product.</strong> After a review, I take on advisory or implementation only when the fix is interesting and the fit is right, at $300/hour. Ending at the report is a good outcome too. No retainer required.</p>
-        </div>
-
-        <div class="principle reveal" id="impact">
-          <span class="principle-label">From the Kubernetes review</span>
-          <blockquote>Utilization is not saturation.<br>A service can be throttled while its CPU chart looks healthy.</blockquote>
-          <span class="principle-byline">Why measurement comes first</span>
         </div>
       </div>
     </section>
@@ -279,12 +259,12 @@
           <p class="section-index">04 / Contact</p>
           <h2>Start with<br>20 minutes.</h2>
           <p>
-            Tell me what’s happening and which assessment you’re considering. If it looks like
-            a fit, I’ll reply with a couple of times for a 20-minute intro. If it isn’t, I’ll say so.
+            Tell me which service is struggling and what you’re seeing under load. If the review
+            looks like a fit, I’ll reply with a couple of times for a 20-minute intro. If it isn’t, I’ll say so.
           </p>
           <div class="contact-note">
             <span aria-hidden="true">↳</span>
-            <p>A short note is enough. Useful context: the current symptom, the decision ahead, and any deadline that matters.</p>
+            <p>A short note is enough. Useful context: the service, the current symptom, the decision ahead, and any deadline that matters.</p>
           </div>
         </div>
 
@@ -308,16 +288,15 @@
             <div class="field">
               <label for="interest">I’m interested in</label>
               <select id="interest" name="interest" required>
-                <option value="" selected disabled>Choose a focus</option>
+                <option value="" selected disabled>Choose an option</option>
                 <option value="Kubernetes Performance & Scaling Review">Kubernetes review</option>
-                <option value="AI Delivery Assessment">AI delivery assessment</option>
                 <option value="Not sure yet">Not sure yet</option>
               </select>
             </div>
           </div>
           <div class="field">
             <label for="message">What’s going on?</label>
-            <textarea id="message" name="message" rows="5" required placeholder="The symptom, the decision ahead, and anything that makes this urgent."></textarea>
+            <textarea id="message" name="message" rows="5" required placeholder="The service, the symptom, the decision ahead, and anything that makes this urgent."></textarea>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="_gotcha">Leave this empty</label>
@@ -343,10 +322,10 @@
         </svg>
         <span class="brand-text"><strong>Reed</strong><span>Technical Consulting</span></span>
       </a>
-      <p>Technical judgment for complex infrastructure and AI-enabled delivery.</p>
+      <p>Measured Kubernetes performance and scaling advice, from one service to the whole cluster.</p>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#services">Assessments</a>
-        <a href="#approach">Approach</a>
+        <a href="#services">The review</a>
+        <a href="#approach">Method</a>
         <a href="#about">Experience</a>
         <a href="#contact">Contact</a>
       </nav>

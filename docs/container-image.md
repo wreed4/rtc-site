@@ -129,3 +129,4 @@ Open http://localhost:8080.
 - `0.0.3` — first-person voice, broader background copy, and consolidated sections
 - `0.0.4` — Tim and Linda's review: clearer offers, scoped inputs, and tighter evidence
 - `0.0.5` — dev-container-only version and UTC build-date banner
+- `0.0.6` — single-offer Kubernetes review with the measurement-led method

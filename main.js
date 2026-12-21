@@ -54,7 +54,7 @@
     });
   }
 
-  // Preselect the relevant assessment when an offer CTA is used.
+  // Preselect the review when its CTA is used.
   const interest = $("#interest");
   $$('[data-interest]').forEach((link) => {
     link.addEventListener("click", () => {
