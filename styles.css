@@ -317,11 +317,12 @@ h1 em { color: var(--blue); font-style: normal; }
   padding: 1.2rem 0 0;
   border-top: 1px solid var(--line);
   list-style: none;
-  color: var(--muted);
+  color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   line-height: 1.5;
 }
+.hero-facts li:first-child { color: var(--ink); font-weight: 500; }
 .hero-facts li { display: flex; align-items: center; gap: 0.55rem; }
 .hero-facts li::before { content: "+"; color: var(--blue); font-size: 0.9rem; }
 
@@ -380,7 +381,7 @@ h1 em { color: var(--blue); font-style: normal; }
 .record-foot p { margin: 0; color: var(--muted); font-size: 0.76rem; line-height: 1.6; }
 
 /* Offers */
-.services { border-top: 1px solid var(--line); background: var(--surface); }
+.services { padding-bottom: clamp(4rem, 7vw, 6rem); border-top: 1px solid var(--line); background: var(--surface); }
 .offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .offer {
   display: flex;
@@ -391,10 +392,10 @@ h1 em { color: var(--blue); font-style: normal; }
   border-top: 5px solid var(--blue);
   background: var(--paper);
 }
-.offer:nth-child(2) { border-top-color: var(--ink); }
+.offer:nth-child(2) { border-top-color: var(--blue); }
 .offer-topline { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
 .offer-number { color: var(--blue); }
-.offer:nth-child(2) .offer-number { color: var(--ink); }
+.offer:nth-child(2) .offer-number { color: var(--blue); }
 .offer-time { color: var(--muted); }
 .offer h3 {
   max-width: none;
@@ -404,12 +405,18 @@ h1 em { color: var(--blue); font-style: normal; }
   letter-spacing: -0.05em;
   line-height: 1.2;
 }
-.offer-summary { min-height: 6.3em; margin-bottom: 2rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.75; }
+.offer-summary { min-height: 8.8em; margin-bottom: 2rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.75; }
 .offer-price { display: flex; align-items: end; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .offer-price strong { color: var(--blue); font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -0.065em; line-height: 1; }
-.offer:nth-child(2) .offer-price strong { color: var(--ink); }
+.offer:nth-child(2) .offer-price strong { color: var(--blue); }
 .offer-price span { max-width: 11rem; padding-bottom: 0.15rem; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
 .price-alt { margin: 0.75rem 0 1.75rem; color: var(--muted); font-size: 0.8rem; }
+.price-alt strong { color: var(--ink); font-weight: 600; }
+.no-break { white-space: nowrap; }
+.offer-fit { margin: -0.5rem 0 1.4rem; color: var(--ink-soft); font-size: 0.8rem; font-weight: 500; line-height: 1.6; }
+.offer-inputs { margin: -0.5rem 0 1.5rem; }
+.offer-inputs span { display: block; margin-bottom: 0.4rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.offer-inputs p { margin: 0; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.6; }
 .offer-list { display: flex; flex-direction: column; gap: 0.8rem; margin: 0 0 2rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line); list-style: none; }
 .offer-list li { display: grid; grid-template-columns: 1rem 1fr; gap: 0.55rem; color: var(--ink-soft); font-size: 0.85rem; line-height: 1.6; }
 .offer-list li::before { content: "↳"; color: var(--blue); font-family: var(--font-mono); }
@@ -417,20 +424,19 @@ h1 em { color: var(--blue); font-style: normal; }
 .offer-output span { display: block; margin-bottom: 0.35rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .offer-output p { margin: 0; font-size: 0.83rem; line-height: 1.55; }
 .offer-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.3rem; padding: 0.5rem 0; color: var(--blue); font-size: 0.84rem; font-weight: 600; text-decoration: none; }
-.offer:nth-child(2) .offer-link { color: var(--ink); }
+.offer:nth-child(2) .offer-link { color: var(--blue); }
 .offer-link span { transition: transform 160ms ease; }
 .offer-link:hover span { transform: translate(2px, -2px); }
-.follow-on { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); color: var(--ink-soft); font-size: 0.8rem; }
-.follow-on p { margin: 0; }
+.follow-on { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); color: var(--ink-soft); font-size: 0.8rem; }
+.follow-on p { max-width: 85ch; margin: 0; }
 .follow-on strong { color: var(--ink); font-weight: 600; }
-.follow-on > span { color: var(--muted); white-space: nowrap; }
 
 /* Approach */
-.approach { background: var(--paper); }
+.approach { padding-top: clamp(4rem, 7vw, 6rem); background: var(--paper); }
 .process { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); list-style: none; }
 .process li { display: flex; flex-direction: column; gap: 3.5rem; padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 2.25rem; border-left: 1px solid var(--line-dark); }
 .process li:first-child { padding-left: 0; border-left: 0; }
-.process li:last-child { padding-right: 0; }
+.process li:last-child { padding-right: clamp(1.25rem, 3vw, 2.5rem); }
 .process-number { color: var(--blue); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; }
 .process h3 { margin-bottom: 0.75rem; font-size: 1.25rem; letter-spacing: -0.035em; }
 .process p { margin: 0; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.7; }
@@ -580,7 +586,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .wrap { width: min(calc(100% - 2rem), var(--max)); }
   .brand-mark { width: 35px; height: 35px; }
   .hero { padding: 3.25rem 0 4.5rem; }
-  .eyebrow { flex-wrap: wrap; row-gap: 0.5rem; font-size: 0.66rem; }
+  .eyebrow { flex-wrap: wrap; row-gap: 0.5rem; font-size: 0.7rem; letter-spacing: 0.08em; }
   h1 { font-size: clamp(2.75rem, 13.5vw, 4.1rem); line-height: 1.04; }
   .hero-lead { font-size: 1rem; }
   .hero-actions { align-items: stretch; flex-direction: column; }
@@ -592,11 +598,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .record-head { font-size: 0.58rem; }
   .record-stats div { min-height: 118px; padding: 0.85rem; }
   .record-stats dt { font-size: 1.45rem; }
-  .offer-topline { margin-bottom: 2rem; }
+  .offer-topline { margin-bottom: 2rem; font-size: 0.72rem; letter-spacing: 0.07em; }
   .offer-price { align-items: start; flex-direction: column; gap: 0.7rem; }
   .offer-price span { max-width: none; }
-  .follow-on { align-items: flex-start; flex-direction: column; }
-  .follow-on > span { white-space: normal; }
   .principle { padding: 1.75rem; }
   .contact-copy { display: block; }
   .contact-copy > p:not(.section-index) { padding-top: 0; }

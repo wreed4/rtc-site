@@ -118,3 +118,4 @@ Open http://localhost:8080.
 - `0.0.1` — initial site + dev container image
 - `0.0.2` — strategy-led site redesign and fixed-fee assessment content
 - `0.0.3` — first-person voice, broader background copy, and consolidated sections
+- `0.0.4` — Tim and Linda's review: clearer offers, scoped inputs, and tighter evidence
