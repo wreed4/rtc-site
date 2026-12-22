@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes Performance &amp; Scaling Review — Reed Technical Consulting</title>
-  <meta name="description" content="A fixed-fee Kubernetes Performance &amp; Scaling Review: measure one service to failure, find a leading scaling signal, and leave with the configuration and costed changes.">
+  <meta name="description" content="Know which signal your Kubernetes service should scale on, and what requests, limits and autoscaling settings follow. A fixed-fee, one-service review.">
   <meta name="theme-color" content="#f4f3ee">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kubernetes Performance &amp; Scaling Review — Reed Technical Consulting">
-  <meta property="og:description" content="Measure one service to failure, find the leading indicator in its telemetry, and leave with a scaling configuration and ranked, costed changes.">
+  <meta property="og:description" content="One service, one measured scaling signal, and the requests, limits and autoscaling configuration that follow.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,12 +53,11 @@
       <div class="wrap">
         <div class="hero-copy">
           <p class="eyebrow reveal">Kubernetes performance &amp; scaling review</p>
-          <h1 class="reveal" style="--reveal-delay: 60ms">A review that starts with a <em>real load test</em></h1>
+          <h1 class="reveal" style="--reveal-delay: 60ms">Know what to <em>scale on</em></h1>
           <p class="hero-lead reveal" style="--reveal-delay: 120ms">
-            I take one of your services to its breaking point on a single replica, find the
-            measurement in your telemetry that shows the failure coming, and set requests, limits
-            and autoscaling from the results. You keep the throughput curve, the configuration,
-            and the reasoning behind each number.
+            I load-test one of your services and use the result to answer two questions: which
+            signal its autoscaler should read, and what requests and limits it should run with.
+            You get the curve, the configuration, and the reasoning behind every number.
           </p>
           <div class="hero-actions reveal" style="--reveal-delay: 180ms">
             <a class="btn" href="#contact">Request a 20-minute intro <span aria-hidden="true">↗</span></a>
@@ -111,9 +110,10 @@
             <div>
               <h3>Kubernetes Performance &amp; Scaling Review</h3>
               <p class="offer-summary">
-                I load-test one service until it fails, find the metric that predicts the failure,
-                and turn it into requests, limits and autoscaling that hold up in a budget
-                conversation. The findings in the report are ranked, each with a dollar estimate.
+                I load-test one service to its limit and back, find the signal in its telemetry
+                that moves before it degrades, and turn that into requests, limits and autoscaling
+                that hold up under load and in a budget conversation. The findings in the report
+                are ranked, each with a dollar estimate.
               </p>
             </div>
             <div class="offer-pricing">
@@ -144,7 +144,7 @@
               <span>You leave with</span>
               <ul class="offer-list">
                 <li>The measured throughput curve for one service — baseline to failure and back</li>
-                <li>The leading indicator, and where it lives in your telemetry</li>
+                <li>The signal to scale on, and where it lives in your telemetry</li>
                 <li>Requests, limits, and the scaling configuration that follows, with the reasoning</li>
                 <li>A ranked change list with a dollar estimate per finding</li>
                 <li>Cluster and node-shaping recommendations for cost</li>
@@ -169,6 +169,16 @@
             without calling me back. The report explains each change and puts a cost on it, and your
             engineers have the test written down so they can run it again after the next big deploy
             or traffic shift.
+          </p>
+        </div>
+
+        <div class="outcome-evidence reveal">
+          <span class="evidence-label">Why the signal matters</span>
+          <p>
+            Kubernetes enforces a CPU limit as quota over 100 ms periods, so a multi-threaded
+            service can be throttled while its CPU usage looks low. Requests set a container’s
+            share of CPU when the node is busy. An autoscaler reading CPU as a percentage of
+            request is watching a ratio that stays the same at every core count.
           </p>
         </div>
 
@@ -201,7 +211,7 @@
             <p>
               I led the move from a monolith to Kubernetes microservices and designed a
               multi-tenant cloud hosting platform for thousands of customer applications.
-              I also spoke at KubeCon about scaling multi-tenant Kubernetes.
+              I gave a KubeCon NA 2022 talk, “73,000 Pods a Day,” about scaling that platform.
             </p>
           </article>
           <article class="experience-item reveal">

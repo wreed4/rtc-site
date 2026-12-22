@@ -377,6 +377,32 @@ h1 em { color: var(--blue); font-style: normal; }
 .follow-on { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); color: var(--ink-soft); font-size: 0.8rem; }
 .follow-on p { max-width: 95ch; margin: 0; }
 .follow-on strong { color: var(--ink); font-weight: 600; }
+.outcome-evidence {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin: clamp(2rem, 5vw, 4rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+.evidence-label {
+  padding-top: 0.35rem;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.outcome-evidence p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.85;
+}
 
 /* Outcome */
 .approach { padding-top: clamp(4rem, 7vw, 6rem); background: var(--paper); }
@@ -523,6 +549,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .offer-topline { flex-direction: column; margin-bottom: 2rem; font-size: 0.72rem; letter-spacing: 0.07em; }
   .offer-price { align-items: start; flex-direction: column; gap: 0.7rem; }
   .offer-price span { max-width: none; }
+  .outcome-evidence { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .evidence-label { padding-top: 0; }
   .contact-copy { display: block; }
   .contact-copy > p:not(.section-index) { padding-top: 0; }
   .contact-note { margin-top: 1.75rem; }
