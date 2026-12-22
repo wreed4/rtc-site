@@ -3,8 +3,11 @@
 Production is a **Railway Website** (`railway up --website` / GitHub Website) and
 does not use Docker. This image is for dev and self-hosted use: Caddy serves the
 repository's static files from `/srv` on `$PORT` (default `8080`), plus a generated
-dev-only landing page with a version and UTC build-date banner. The generated page
-is not committed; Railway continues to serve the unchanged repository `index.html`.
+dev-only landing page with a version and UTC build-date banner, and a dev-only
+long-press annotator (`dev/dev-annotator.js` + `.css`): hold on any element to
+highlight it and copy an `[rtc-ref]` selector/text reference for chat. The
+generated page is not committed; Railway continues to serve the unchanged
+repository `index.html`.
 
 ## Convention
 
@@ -66,6 +69,8 @@ mkdir -p /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv /tmp/rtc-layer/usr/local/bi
 cp Caddyfile /tmp/rtc-layer/etc/caddy/Caddyfile
 cp index.html styles.css main.js favicon.svg robots.txt /tmp/rtc-layer/srv/
 cp dev/dev-banner.css /tmp/rtc-layer/srv/dev-banner.css
+cp dev/dev-annotator.css /tmp/rtc-layer/srv/dev-annotator.css
+cp dev/dev-annotator.js /tmp/rtc-layer/srv/dev-annotator.js
 cp dev/build-dev-index.sh /tmp/rtc-layer/usr/local/bin/rtc-build-dev-index
 RTC_VERSION="0.0.${N}" RTC_BUILD_DATE="$(date -u +%F)" \
   sh dev/build-dev-index.sh index.html > /tmp/rtc-layer/srv/dev-index.html
@@ -133,3 +138,4 @@ Open http://localhost:8080.
 - `0.0.7` — offer summary and single-review follow-on copy
 - `0.0.8` — outcome-led, plain-language copy pass from Wil and Linda's review
 - `0.0.9` — category-led scaling-signal positioning and kernel evidence
+- `0.0.10` — dev-only long-press reference annotator

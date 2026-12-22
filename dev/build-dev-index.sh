@@ -15,6 +15,7 @@ awk -v version="$VERSION" -v build_date="$BUILD_DATE" '
   /<link rel="stylesheet" href="styles.css">/ {
     print
     print "  <link rel=\"stylesheet\" href=\"dev-banner.css\">"
+    print "  <link rel=\"stylesheet\" href=\"dev-annotator.css\">"
     css_added = 1
     next
   }
@@ -31,9 +32,15 @@ awk -v version="$VERSION" -v build_date="$BUILD_DATE" '
     banner_added = 1
     next
   }
+  /<\/body>/ {
+    print "  <script src=\"dev-annotator.js\" defer></script>"
+    print
+    script_added = 1
+    next
+  }
   { print }
   END {
-    if (!css_added || !banner_added) {
+    if (!css_added || !banner_added || !script_added) {
       exit 1
     }
   }

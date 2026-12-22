@@ -1,0 +1,67 @@
+/* Dev-only long-press reference annotator. Linked into dev-index.html only. */
+
+.rtc-ref-target {
+  outline: 3px solid var(--blue, #2647e8);
+  outline-offset: 4px;
+  background-color: rgba(38, 71, 232, 0.08);
+}
+
+html.rtc-annotating,
+html.rtc-annotating * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+.rtc-ref-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 200;
+  max-width: min(720px, calc(100vw - 2rem));
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--blue, #2647e8);
+  background: var(--ink, #14231d);
+  color: var(--white, #fff);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(20, 35, 29, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(0.5rem);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.rtc-ref-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.rtc-ref-toast.is-error {
+  border-left-color: #f0c94a;
+}
+
+.rtc-ref-toast-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #b9c4bd;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rtc-ref-toast-text {
+  font: inherit;
+  color: var(--white, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtc-ref-toast {
+    transition: none;
+  }
+}
