@@ -131,3 +131,4 @@ Open http://localhost:8080.
 - `0.0.5` — dev-container-only version and UTC build-date banner
 - `0.0.6` — single-offer Kubernetes review with the measurement-led method
 - `0.0.7` — offer summary and single-review follow-on copy
+- `0.0.8` — outcome-led, plain-language copy pass from Wil and Linda's review
