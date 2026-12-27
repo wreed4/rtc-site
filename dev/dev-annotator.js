@@ -265,6 +265,9 @@
   };
 
   const onPointerDown = (event) => {
+    if (document.documentElement.classList.contains("rtc-rv-mode")) {
+      return;
+    }
     if (event.pointerType === "mouse" && event.button !== 0) {
       return;
     }

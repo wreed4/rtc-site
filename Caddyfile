@@ -8,9 +8,16 @@
 	root * /srv
 	encode zstd gzip
 
-	rewrite / /dev-index.html
-	rewrite /index.html /dev-index.html
-	file_server
+	@review_api path /api/review /api/review/*
+	handle @review_api {
+		reverse_proxy 127.0.0.1:9001
+	}
+
+	handle {
+		rewrite / /dev-index.html
+		rewrite /index.html /dev-index.html
+		file_server
+	}
 
 	header {
 		X-Content-Type-Options "nosniff"

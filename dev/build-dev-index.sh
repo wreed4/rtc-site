@@ -16,6 +16,7 @@ awk -v version="$VERSION" -v build_date="$BUILD_DATE" '
     print
     print "  <link rel=\"stylesheet\" href=\"dev-banner.css\">"
     print "  <link rel=\"stylesheet\" href=\"dev-annotator.css\">"
+    print "  <link rel=\"stylesheet\" href=\"dev-review.css\">"
     css_added = 1
     next
   }
@@ -34,6 +35,7 @@ awk -v version="$VERSION" -v build_date="$BUILD_DATE" '
   }
   /<\/body>/ {
     print "  <script src=\"dev-annotator.js\" defer></script>"
+    print "  <script src=\"dev-review.js\" data-rtc-build=\"" version "\" defer></script>"
     print
     script_added = 1
     next

@@ -3,11 +3,12 @@
 Production is a **Railway Website** (`railway up --website` / GitHub Website) and
 does not use Docker. This image is for dev and self-hosted use: Caddy serves the
 repository's static files from `/srv` on `$PORT` (default `8080`), plus a generated
-dev-only landing page with a version and UTC build-date banner, and a dev-only
-long-press annotator (`dev/dev-annotator.js` + `.css`): hold on any element to
-highlight it and copy an `[rtc-ref]` selector/text reference for chat. The
-generated page is not committed; Railway continues to serve the unchanged
-repository `index.html`.
+dev-only landing page with a version and UTC build-date banner, a dev-only
+long-press reference annotator (`dev/dev-annotator.js` + `.css`), and a dev-only
+page review tool (`dev/dev-review.js` + `.css`) for inline edits, deletions, and
+comments. Review items are saved per page build by `rtc-reviewd` (built from
+`dev/review-server/`) and served at `/api/review/<build>`. The generated page is
+not committed; Railway continues to serve the unchanged repository `index.html`.
 
 ## Convention
 
@@ -19,7 +20,8 @@ repository `index.html`.
 - **Platform:** `linux/amd64` (the home cluster node `sentinel` is x86_64; this
   phone is arm64, so always specify the platform explicitly)
 - **Registry:** `http://registry.lan:80` — plain HTTP, unauthenticated
-- **Base image:** `caddy:2-alpine`
+- **Base image:** `caddy:2-alpine` (plus a `golang:1.27-alpine` build stage for
+  `rtc-reviewd`)
 
 ## Release procedure (every devel commit)
 
@@ -71,10 +73,16 @@ cp index.html styles.css main.js favicon.svg robots.txt /tmp/rtc-layer/srv/
 cp dev/dev-banner.css /tmp/rtc-layer/srv/dev-banner.css
 cp dev/dev-annotator.css /tmp/rtc-layer/srv/dev-annotator.css
 cp dev/dev-annotator.js /tmp/rtc-layer/srv/dev-annotator.js
+cp dev/dev-review.css /tmp/rtc-layer/srv/dev-review.css
+cp dev/dev-review.js /tmp/rtc-layer/srv/dev-review.js
 cp dev/build-dev-index.sh /tmp/rtc-layer/usr/local/bin/rtc-build-dev-index
+cp dev/entrypoint.sh /tmp/rtc-layer/usr/local/bin/rtc-entrypoint
+( cd dev/review-server && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+  go build -trimpath -ldflags="-s -w" -o /tmp/rtc-layer/usr/local/bin/rtc-reviewd . )
 RTC_VERSION="0.0.${N}" RTC_BUILD_DATE="$(date -u +%F)" \
   sh dev/build-dev-index.sh index.html > /tmp/rtc-layer/srv/dev-index.html
 chmod 755 /tmp/rtc-layer /tmp/rtc-layer/etc /tmp/rtc-layer/etc/caddy /tmp/rtc-layer/srv /tmp/rtc-layer/usr /tmp/rtc-layer/usr/local /tmp/rtc-layer/usr/local/bin
+chmod 755 /tmp/rtc-layer/usr/local/bin/rtc-entrypoint /tmp/rtc-layer/usr/local/bin/rtc-reviewd
 chmod 644 /tmp/rtc-layer/etc/caddy/Caddyfile /tmp/rtc-layer/srv/* /tmp/rtc-layer/usr/local/bin/rtc-build-dev-index
 tar --numeric-owner --owner=0 --group=0 -cf /tmp/rtc-layer.tar -C /tmp/rtc-layer etc srv usr
 
@@ -90,8 +98,10 @@ tar --numeric-owner --owner=0 --group=0 -cf /tmp/rtc-layer.tar -C /tmp/rtc-layer
 "$CRANE" push --insecure /tmp/rtc-image.tar "registry.lan:80/rtc-site:0.0.${N}" \
   --platform linux/amd64
 
-# 4. Add EXPOSE 8080 metadata to match the Dockerfile.
+# 4. Add EXPOSE 8080 and the entrypoint/cmd metadata to match the Dockerfile.
 "$CRANE" mutate --insecure --platform linux/amd64 --exposed-ports 8080/tcp \
+  --entrypoint /usr/local/bin/rtc-entrypoint \
+  --cmd "caddy,run,--config,/etc/caddy/Caddyfile,--adapter,caddyfile" \
   -t "registry.lan:80/rtc-site:0.0.${N}" "registry.lan:80/rtc-site:0.0.${N}"
 ```
 
@@ -108,14 +118,42 @@ Notes:
 # Tag exists
 curl -s http://registry.lan:80/v2/rtc-site/tags/list
 
-# Config: platform amd64, exposed 8080/tcp, base Caddy entrypoint
+# Config: platform amd64, exposed 8080/tcp, review entrypoint and Caddy cmd
 "$CRANE" config --insecure "registry.lan:80/rtc-site:0.0.${N}" | python3 -m json.tool | head -40
 
-# Filesystem contains production and generated dev HTML, styles, script, and Caddyfile
+# Filesystem contains production and generated dev HTML, dev styles/scripts,
+# review server, entrypoint, and Caddyfile
 "$CRANE" export --insecure --platform linux/amd64 \
   "registry.lan:80/rtc-site:0.0.${N}" /tmp/rtc-export.tar
-tar -tf /tmp/rtc-export.tar | grep -E '^(srv|etc/caddy)'
+tar -tf /tmp/rtc-export.tar | grep -E '^(srv|etc/caddy|usr/local/bin)'
 ```
+
+## Page review tool (dev only)
+
+`dev/dev-review.js` adds a **Suggest edits** button to the generated dev page.
+In review mode, clicking any text opens edit / comment / delete actions; edits
+are highlighted purple, deletions are struck through, and comments are
+highlighted yellow (with the quoted text marked). A toolbar and review-notes
+drawer list pending items and allow undoing them via **Remove**.
+
+Items are saved per page build to `/data/review/<build>.json` inside the
+container (writable `/data`, mount a volume there to survive container
+recreation; the browser also keeps a localStorage copy keyed by build):
+
+```sh
+# Pending review builds and items
+curl -s http://rtc-site.lan/api/review
+curl -s http://rtc-site.lan/api/review/0.0.11 | python3 -m json.tool
+
+# Clear a build's saved review after applying it (also optional: new build
+# versions ignore older builds automatically)
+curl -s -X DELETE http://rtc-site.lan/api/review/0.0.11
+```
+
+Each item records `type` (`edit` | `delete` | `comment`), a CSS `selector`,
+`originalText` / `originalHTML` for edits and deletions, the new `text`, or
+`quote` + `comment` for notes. A new image build has a new version, so older
+builds' items are not shown on it.
 
 ## Run the image
 
@@ -139,3 +177,4 @@ Open http://localhost:8080.
 - `0.0.8` — outcome-led, plain-language copy pass from Wil and Linda's review
 - `0.0.9` — category-led scaling-signal positioning and kernel evidence
 - `0.0.10` — dev-only long-press reference annotator
+- `0.0.11` — dev-only page review tool (inline edits, deletions, comments) with per-build review store
