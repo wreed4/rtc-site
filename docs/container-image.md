@@ -178,3 +178,4 @@ Open http://localhost:8080.
 - `0.0.9` — category-led scaling-signal positioning and kernel evidence
 - `0.0.10` — dev-only long-press reference annotator
 - `0.0.11` — dev-only page review tool (inline edits, deletions, comments) with per-build review store
+- `0.0.12` — one flat $7,500 offer, four-week timeline, and $300/hour follow-on line
